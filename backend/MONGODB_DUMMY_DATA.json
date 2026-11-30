@@ -1,0 +1,55 @@
+{
+  "trackingId": "SSCS-20250915-222240",
+  "complainant": {
+    "fullName": "Ahmad Ali",
+    "cmsId": "CMS-123456",
+    "semester": "Fall 2024",
+    "year": "3rd Year",
+    "email": "ahmad.ali@example.com"
+  },
+  "description": "Internet is too slow in Library. Please resolve as soon as possible",
+  "attachments": [],
+  "classification": {
+    "department": null,
+    "role": null,
+    "urgency": "high",
+    "confidence": 0.95,
+    "suggestedActions": ["Check router", "Upgrade bandwidth"],
+    "isManuallyAssigned": false
+  },
+  "status": "in_progress",
+  "assignedTo": null,
+  "resolution": {
+    "description": "",
+    "resolvedBy": null,
+    "resolvedAt": null,
+    "satisfactionRating": null
+  },
+  "timeline": [
+    {
+      "action": "submitted",
+      "description": "Complaint submitted by Ahmad Ali",
+      "performedBy": null,
+      "timestamp": "2024-09-15T22:22:40.000Z"
+    },
+    {
+      "action": "classified",
+      "description": "Complaint classified to Library department",
+      "performedBy": null,
+      "timestamp": "2024-09-15T22:23:00.000Z"
+    },
+    {
+      "action": "in_progress",
+      "description": "Assigned to IT Assistant – AB-IV (Mr. Jawad)",
+      "performedBy": null,
+      "timestamp": "2024-09-15T22:25:00.000Z"
+    }
+  ],
+  "isEmailSent": true,
+  "createdAt": "2024-09-15T22:22:40.000Z",
+  "updatedAt": "2024-09-15T22:25:00.000Z",
+  "departmentName": "Library",
+  "categoryName": "Wi-Fi Complaints",
+  "assignedRoleName": "IT Assistant – AB-IV (Mr. Jawad)",
+  "complaintNo": "#12345"
+}

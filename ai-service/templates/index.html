@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded shadow w-full max-w-lg">
+        <h1 class="text-2xl font-bold mb-6 text-center">Complaint Analyzer</h1>
+        <form id="complaintForm" class="mb-4">
+            <textarea id="complaint" placeholder="Enter your complaint here..." class="w-full p-3 border rounded mb-4" rows="4"></textarea>
+            <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700">Submit</button>
+        </form>
+
+        <div id="result" class="hidden mt-6">
+            <div id="resultCard" class="bg-gray-50 p-5 rounded shadow">
+                <h2 class="text-xl font-bold mb-2">Complaint Result</h2>
+                <p><strong>Complaint:</strong> <span id="resComplaint"></span></p>
+                <p><strong>Department:</strong> <span id="resDepartment"></span></p>
+                <p><strong>Category:</strong> <span id="resCategory"></span></p>
+                <p><strong>Assigned Role:</strong> <span id="resRole"></span></p>
+                <p><strong>Urgency:</strong> <span id="resUrgency"></span></p>
+                <div id="resMessage" class="hidden mt-4 p-3 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700">
+                    <p class="font-semibold">Note:</p>
+                    <p id="resMessageText"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+document.getElementById("complaintForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    const complaint = document.getElementById("complaint").value;
+
+    const response = await fetch("/predict", {
+        method: "POST",
+        headers: {"Content-Type":"application/x-www-form-urlencoded"},
+        body: new URLSearchParams({complaint})
+    });
+
+    const data = await response.json();
+    document.getElementById("resComplaint").textContent = data.complaint;
+    document.getElementById("resDepartment").textContent = data.department;
+    document.getElementById("resCategory").textContent = data.category;
+    document.getElementById("resRole").textContent = data.assignedrole;
+    document.getElementById("resUrgency").textContent = data.urgency;
+    
+    // Show/hide message for unknown complaints
+    const messageDiv = document.getElementById("resMessage");
+    const messageText = document.getElementById("resMessageText");
+    const resultCard = document.getElementById("resultCard");
+    
+    if (data.message) {
+        messageText.textContent = data.message;
+        messageDiv.classList.remove("hidden");
+        // Highlight unknown complaints
+        if (data.status === "pending_review") {
+            resultCard.classList.add("border-2", "border-yellow-400");
+        }
+    } else {
+        messageDiv.classList.add("hidden");
+        resultCard.classList.remove("border-2", "border-yellow-400");
+    }
+    
+    document.getElementById("result").classList.remove("hidden");
+});
+</script>
+</body>
+</html>

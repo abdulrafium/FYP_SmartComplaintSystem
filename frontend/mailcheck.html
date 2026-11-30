@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IBA Email Validator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 400px;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #0078D7;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005bb5;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .error { color: red; }
+    .success { color: green; }
+    .loading { color: orange; }
+    .spinner {
+      margin: 10px auto;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #0078D7;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>IBA Sukkur Email Validator</h2>
+    <input type="text" id="emailInput" placeholder="Enter your @iba-suk.edu.pk email">
+    <br>
+    <button onclick="validateEmail()">Verify Email</button>
+    <div id="result" class="result"></div>
+  </div>
+
+<script>
+function validateEmail() {
+  const email = document.getElementById("emailInput").value.trim();
+  const resultDiv = document.getElementById("result");
+
+  if (!email) {
+    resultDiv.innerHTML = "<span class='error'>Please enter email address</span>";
+    return;
+  }
+
+  // ✅ Step 1: Check domain
+  const domain = email.split("@")[1];
+  if (!domain || domain.toLowerCase() !== "iba-suk.edu.pk") {
+    resultDiv.innerHTML = "<span class='error'>Only @iba-suk.edu.pk emails are allowed</span>";
+    return;
+  }
+
+  // Loading spinner
+  resultDiv.innerHTML = "<div class='spinner'></div><span class='loading'>Verifying email...</span>";
+
+  const apiKey = "cc5225fab1ec4bfb99990fdd54613eb3";
+  const url = `https://emailreputation.abstractapi.com/v1/?api_key=${apiKey}&email=${email}`;
+
+  fetch(url)
+    .then(response => response.json())
+    .then(data => {
+
+      const deliverability = data.email_deliverability;
+
+      if (
+        deliverability.status === "deliverable" &&
+        deliverability.is_format_valid === true &&
+        deliverability.is_smtp_valid === true &&
+        deliverability.is_mx_valid === true
+      ) {
+        resultDiv.innerHTML = `
+          <span class='success'>
+            ✅ Email is Real & Deliverable<br>
+            Domain: ${data.email_domain.domain}<br>
+            Organization: ${data.email_sender.organization_name}
+          </span>
+        `;
+      } else {
+        resultDiv.innerHTML = `
+          <span class='error'>
+            ❌ Email is NOT Deliverable<br>
+            Status: ${deliverability.status}
+          </span>
+        `;
+      }
+    })
+    .catch(error => {
+      resultDiv.innerHTML = "<span class='error'>API Error. Try again.</span>";
+      console.error(error);
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,211 +1,362 @@
-
 # Smart Complaint System with AI-Enabled Automation
 
-# Module 1
+An intelligent, full-stack complaint management and resolution platform featuring automated AI classification, priority & urgency detection, department routing, role-based dashboards, and real-time tracking for academic and institutional environments.
 
-Smart Complaint System with AI-Enabled Automation focused on improving complaint submission, tracking, and role-based handling in an academic environment.
+---
 
-## Progress Status (April 2026)
+## 📌 Table of Contents
 
-The frontend MVP has been implemented and pushed to main.
+- [Overview](#-overview)
+- [Project Architecture](#-project-architecture)
+- [Technologies Used](#-technologies-used)
+- [Core Features](#-core-features)
+- [Prerequisites](#-prerequisites)
+- [Project Setup Guide](#-project-setup-guide)
+  - [1. AI Service Setup](#1-ai-service-setup)
+  - [2. Backend Setup](#2-backend-setup)
+  - [3. Frontend Setup](#3-frontend-setup)
+- [Running the Complete System](#-running-the-complete-system)
+- [Environment Variables Configuration](#-environment-variables-configuration)
+- [Default & Seed Credentials](#-default--seed-credentials)
+- [Key API Endpoints](#-key-api-endpoints)
+- [Troubleshooting](#-troubleshooting)
 
-### Completed So Far
+---
 
-- Public landing page with responsive design, animated sections, and clear user flow.
-- Complaint submission flow with:
-	- Role-based form fields (Student vs Staff/Faculty)
-	- Client-side validation
-	- University email verification flow (@iba-suk.edu.pk)
-	- Success screen with generated tracking details and AI classification summary
-- Complaint tracking module:
-	- Track by ID from form route
-- Role-based access flow (demo mode):
-	- Admin login page and dashboard
-	- Department login page and dashboard
-	- Protected routes with local storage session check and expiry logic
-- Basic dashboard management screens:
-	- Admin tabs: complaints, departments, users
-	- Department view: complaint filtering and status updates
-- Shared navigation, footer, route guards, and 404 page.
+## 🌟 Overview
 
-## Current Demo Routes
+The **Smart Complaint System with AI-Enabled Automation** streamlines complaint registration, handling, and resolution. When a user submits an issue, the system uses natural language processing and semantic embeddings to classify the complaint into the appropriate department, predict urgency levels, assign it to designated authorities, and notify stakeholders with real-time tracking.
 
-- / (Landing page)
-- /submit-complaint
-- /track
-- /track/:trackingId
-- /login (API-based login page)
-- /admin-login (dummy credentials)
-- /department-login (dummy credentials)
-- /admin (protected)
-- /dashboard (protected)
+---
 
-## Demo Credentials (Currently Implemented)
+## 🏗 Project Architecture
 
-These are hardcoded for frontend demo mode:
+```plaintext
+FYP_SmartComplaintSystem/
+├── ai-service/              # AI prediction, NLP, and automation microservice (Flask, PyTorch)
+│   ├── Dataset/             # Complaint training datasets and historical records
+│   ├── Models/              # Saved model checkpoints and embeddings
+│   ├── complaintPredict.py  # AI inference server & classification pipeline
+│   ├── requirements_flask.txt
+│   └── start_ai_server.bat  # Quick launch script (Windows)
+├── backend/                 # Node.js + Express REST API server
+│   ├── src/                 # Application source code
+│   │   ├── controllers/     # Route logic & request controllers
+│   │   ├── middleware/      # Auth, RBAC, and security middlewares
+│   │   ├── models/          # Mongoose data schemas (Complaint, User, Department, Role)
+│   │   ├── routes/          # REST endpoints (auth, complaints, track, admin, etc.)
+│   │   └── templates/       # HTML email notification templates
+│   ├── seed/                # Database initialization scripts (roles, departments, sample data)
+│   ├── create-admin.js      # Admin initialization utility script
+│   └── package.json
+├── frontend/                # React.js single-page application (Vite)
+│   ├── src/
+│   │   ├── components/      # Reusable UI components & layouts
+│   │   ├── pages/           # Views (Landing, Submit Complaint, Tracking, Dashboards)
+│   │   └── services/        # Axios API client integrations
+│   ├── package.json
+│   └── vite.config.js
+└── .env                     # Central backend environment configuration
+```
 
-- Admin login:
-	- Email: sscs.admin@iba-suk.edu.pk
-	- Password: 12345
-- Department login:
-	- Email: sscs.library@iba-suk.edu.pk
-	- Password: 12345
-	- Department: Library
+---
 
-## Tech Stack in Use
+## 💻 Technologies Used
 
-- React 18
-- Vite
-- React Router DOM
-- Tailwind CSS
-- Framer Motion
-- React Hook Form
-- Axios
-- React Hot Toast
-- Lucide Icons
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, Vite, Tailwind CSS, Framer Motion, React Router DOM, React Hook Form, Axios, Lucide Icons, jsPDF |
+| **Backend** | Node.js, Express.js, MongoDB (Mongoose), Socket.io, JWT Authentication, Helmet, Rate Limiter, Nodemailer |
+| **AI / Machine Learning** | Python 3.10+, Flask, Flask-CORS, PyTorch, Sentence-Transformers, FAISS, Scikit-learn, Pandas, NumPy |
+| **Dev & Security** | BCrypt.js, CORS, Dotenv, Cloudinary integration, Nodemailer SMTP |
 
-## Project Structure (Current)
+---
 
-The active user-facing frontend is inside:
+## ✨ Core Features
 
-- FYP/frontend
+- **AI-Based Complaint Classification:** Automatically categorizes complaints using semantic similarity models (Sentence-Transformers & FAISS).
+- **Smart Urgency & Priority Detection:** Evaluates complaint sentiment and keywords to automatically assign priority (`Low`, `Medium`, `High`, `Urgent`).
+- **Auto Department Assignment:** Routes tickets to corresponding departments (IT, Finance, Library, Transport, Maintenance, Academics, Security).
+- **Complaint Tracking System:** Real-time tracking portal allowing users to check status and progress using a unique Tracking ID without needing an account.
+- **Role-Based Access Control (RBAC):** Distinct interfaces and permission sets for Students/Staff, Department Handlers, and System Administrators.
+- **Admin & Department Dashboards:** Filter complaints, reassign departments, update statuses (`Pending`, `In Progress`, `Resolved`, `Rejected`), and view performance metrics.
+- **Automated Notifications:** Sends automated email alerts upon complaint submission and status updates.
+- **Analytics & PDF Export:** Comprehensive visual metrics and downloadable status reports.
+- **Responsive Modern UI:** Modern design with smooth animations and accessibility.
 
+---
 
-## How To Run The Current Frontend
+## 📋 Prerequisites
 
-1. Open terminal in FYP/frontend
-2. Install dependencies:
+Ensure you have the following installed on your machine:
 
-	 npm install
+- **Node.js**: `v18.x` or `v20.x` ([Download Node.js](https://nodejs.org/))
+- **npm**: `v9.x` or higher
+- **Python**: `3.10.x` or `3.11.x` ([Download Python](https://www.python.org/))
+- **MongoDB**: Active MongoDB Atlas connection URI or local MongoDB Community Server
+- **Git**: ([Download Git](https://git-scm.com/))
 
-3. Start development server:
+---
 
-	 npm run dev
+## 🚀 Project Setup Guide
 
-4. Open:
+Follow the step-by-step instructions below to run each service. Open the project root folder in **Visual Studio Code**.
 
-	 http://localhost:5173
+### 1. AI-Service Setup
 
-Optional environment variable (frontend):
+The AI service handles complaint classification, urgency detection, and automated routing via Flask.
 
-- VITE_API_URL=http://localhost:3000/api
+#### Step 1: Open a terminal and navigate to the `ai-service` directory
+```bash
+cd ai-service
+```
 
-If VITE_API_URL is not set, the frontend defaults to:
+#### Step 2: Create a Python virtual environment
+```bash
+python -m venv venv
+```
 
-- http://localhost:3000/api
+#### Step 3: Activate the virtual environment
+- **Windows (Command Prompt):**
+  ```cmd
+  venv\Scripts\activate.bat
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  .\venv\Scripts\Activate.ps1
+  ```
+  *(If script execution is disabled, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process` first)*
+- **macOS / Linux:**
+  ```bash
+  source venv/bin/activate
+  ```
 
-## API Endpoints Expected By Frontend
+#### Step 4: Install required dependencies
+```bash
+pip install -r requirements_flask.txt
+```
 
-The current frontend calls backend endpoints such as:
+#### Step 5: Start the AI Service
+```bash
+python complaintPredict.py --server
+```
+> The AI server will start and listen on **`http://localhost:8000`** (Health check endpoint: `http://localhost:8000/health`).  
+> *Keep this terminal running.*
 
-- POST /verify-email
-- POST /complaints
-- GET /complaints/track/:trackingId
-- POST /auth/login
-- GET /complaints
-- GET /departments
-- GET /users
-- GET /complaints/department
-- PUT /complaints/:id/status
+---
 
-## Known Gaps / In Progress
+### 2. Backend Setup
 
-- Backend and AI services are not fully represented in this workspace root at this stage.
-- Admin/department auth in main role login pages is currently demo/hardcoded.
-- Full production auth integration is pending.
-- End-to-end integration, real notification flows, and full test coverage are still in progress.
+The backend handles the REST API, MongoDB connection, authentication, role-based workflows, and notification services.
 
-## Next Milestones
+#### Step 1: Open a new terminal and navigate to the `backend` directory
+```bash
+cd backend
+```
 
-- Integrate real backend auth and role permissions across all dashboards.
-- Connect complete complaint lifecycle APIs (assignment, escalation, closure, audit trail).
-- Integrate and validate AI classification/routing pipeline end-to-end.
-- Add automated tests (unit + integration + UI flows).
-- Prepare deployment-ready environment and operations documentation.
+#### Step 2: Install dependencies
+```bash
+npm install
+```
 
-# Module 2
+#### Step 3: Configure Environment Variables
+Copy the template [.env.example](file:///d:/FYP_SmartComplaintSystem/.env.example) to `.env` in the root folder:
+```bash
+# Windows (cmd / powershell)
+copy .env.example .env
 
-Module 2 focuses on backend implementation, API workflows, role-based access control, and AI-assisted complaint routing.
+# macOS / Linux
+cp .env.example .env
+```
+Fill in your MongoDB connection string and relevant credentials. The `.env` file is excluded from Git to keep your credentials secure.
 
-## Progress Status (April 2026)
+#### Step 4: (Optional) Seed the Database / Create Admin
+To populate departments, roles, and default users:
+```bash
+npm run seed
+```
+To create a dedicated administrator account:
+```bash
+npm run create-admin
+```
 
-The backend service has been implemented and pushed with core complaint lifecycle APIs.
+#### Step 5: Start the Backend Server
+```bash
+npm run dev
+```
+> The backend server will start with Nodemon on **`http://localhost:5000`**.  
+> *Keep this terminal running.*
 
-### Completed So Far
+---
 
-- Node.js + Express backend in `FYP/backend` with MongoDB (Mongoose) integration.
-- Security and platform middleware:
-	- Helmet, CORS, request rate limiting, and body size controls.
-	- JWT authentication middleware and role-based permission (RBAC) middleware.
-- Complaint lifecycle APIs:
-	- Public complaint submission with details
-	- Email validation and university email domain checks (@iba-suk.edu.pk).
-	- Tracking endpoint by complaint tracking ID.
-	- Role-user complaint inbox and complaint status update workflow.
-- Notification and verification:
-	- Email verification endpoint using AbstractAPI.
-	- SMTP email notification service and HTML complaint confirmation template.
-- Seed and test scaffolding:
-	- Database seed scripts for departments, roles, users, and sample complaints.
-	- Jest + Supertest backend test files for auth and complaint routes.
+### 3. Frontend Setup
 
-## Backend Project Structure (Current)
+The frontend provides the client-facing complaint registration portal, public tracking page, and administrative dashboards.
 
-- `FYP/backend/src` (API source)
-- `FYP/backend/src/routes` (auth, complaints, departments, admin, verify-email, track)
-- `FYP/backend/src/models` (Complaint, Department, Role, User)
-- `FYP/backend/src/middleware` (auth, RBAC)
-- `FYP/backend/src/templates` (email templates)
-- `FYP/backend/seed` (database initialization and sample data)
-- `FYP/backend/tests` (API test files)
+#### Step 1: Open a new terminal and navigate to the `frontend` directory
+```bash
+cd frontend
+```
 
-## How To Run The Backend
+#### Step 2: Install dependencies
+```bash
+npm install
+```
 
-1. Open terminal in `FYP/backend`
-2. Install dependencies:
+#### Step 3: Configure Frontend Environment Variables
+Check or create `frontend/.env`:
+```env
+VITE_API_URL=http://localhost:5000/api
+```
 
-	 npm install
+#### Step 4: Start the Frontend Development Server
+```bash
+npm run dev
+```
+> The React development server will start on **`http://localhost:5173`**.  
+> Open this URL in your web browser to access the application.
 
-3. Add required environment variables in `FYP/.env`
-4. Start development server:
+---
 
-	 npm run dev
+## ⚡ Running the Complete System
 
-5. Backend runs at:
+To run the entire system concurrently, ensure all three terminals are active:
 
-	 http://localhost:3000
+| Service | Directory | Port | Command | Purpose |
+| :--- | :--- | :--- | :--- | :--- |
+| **AI Service** | `ai-service/` | `8000` | `python complaintPredict.py --server` | Natural language processing, department prediction & urgency scoring |
+| **Backend API** | `backend/` | `5000` | `npm run dev` | Business logic, authentication, MongoDB transactions, email alerts |
+| **Frontend UI** | `frontend/` | `5173` | `npm run dev` | User interface, submission forms, dashboards, and tracking |
 
-Optional commands:
+---
 
-- `npm run seed`
-- `npm test`
+## ⚙️ Environment Variables Configuration
 
-## Backend Environment Variables
+A template file [.env.example](file:///d:/FYP_SmartComplaintSystem/.env.example) is provided in the repository with placeholder values. Duplicate it as `.env` before running the backend:
 
-- `PORT`
-- `MONGODB_URI`
-- `JWT_SECRET`
-- `FRONTEND_URL`
-- `SMTP_HOST`
-- `SMTP_PORT`
-- `SMTP_USER`
-- `SMTP_PASS`
-- `SMTP_FROM`
-- `AI_SERVICE_URL`
-- `ABSTRACTAPI_KEY`
+```bash
+copy .env.example .env
+```
 
-## Implemented Backend API Base Paths
+### Root `.env.example` Reference:
 
-- `/api/auth`
-- `/api/complaints`
-- `/api/departments`
-- `/api/admin`
-- `/api/verify-email`
-- `/health`
+```env
+# Database Configuration (MongoDB Atlas or Local MongoDB)
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.example.mongodb.net/onlinecomplaintsystem?retryWrites=true&w=majority
 
-## Known Gaps / In Progress (Module 2)
+# Server Configuration
+PORT=5000
+NODE_ENV=development
+FRONTEND_URL=http://localhost:5173
 
-- Full end-to-end alignment between frontend route contracts and backend payloads is still being finalized.
-- AI model training, evaluation, and routing/prompt tuning are currently in progress.
-- Some backend test files reflect older payload assumptions and need schema-aligned updates.
-- AI service deployment readiness and operational monitoring are in progress.
+# JWT Authentication
+JWT_SECRET=your_jwt_super_secret_key_minimum_32_characters_long
+
+# Email Service Configuration (Gmail SMTP or Custom SMTP)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@example.com
+SMTP_PASS=your_16_character_app_password
+SMTP_FROM=your_email@example.com
+
+# AI Service Configuration (Flask Microservice)
+AI_SERVICE_URL=http://localhost:8000
+
+# Abstract API Key (Used for university email domain and MX validation)
+ABSTRACTAPI_KEY=your_abstractapi_key_here
+
+# Redis Configuration (Optional - Session store and caching)
+REDIS_URL=redis://localhost:6379
+
+# File & Attachment Upload Settings
+MAX_FILE_SIZE=10485760
+UPLOAD_PATH=./uploads
+
+# Security & CORS Settings
+BCRYPT_ROUNDS=12
+SESSION_SECRET=your_session_secret_passphrase_here
+CORS_ORIGIN=http://localhost:5173
+
+# Logging & Debugging
+LOG_LEVEL=debug
+ENABLE_LOGGING=true
+
+# Cloudinary Storage Configuration (Optional - Cloud image hosting for complaint attachments)
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
+
+### Frontend `frontend/.env.example` Reference:
+
+```env
+# Backend API Base URL
+VITE_API_URL=http://localhost:5000/api
+```
+
+---
+
+## 🔑 Default & Seed Credentials
+
+When using the seeded database or `create-admin` script, use the following credentials to test role-based dashboards:
+
+### System Administrator
+- **Login URL:** `/admin-login` or `/login`
+- **Email:** `sscs.admin@iba-suk.edu.pk`
+- **Password:** `admin123` (or `12345` for demo mode)
+- **Role:** Administrator (Full system privileges)
+
+### Department Officer (Example: Library)
+- **Login URL:** `/department-login` or `/login`
+- **Email:** `sscs.library@iba-suk.edu.pk`
+- **Password:** `12345`
+- **Department:** Library
+
+---
+
+## 🌐 Key API Endpoints
+
+### Authentication
+- `POST /api/auth/login` - User and department login
+- `POST /api/auth/admin-login` - Admin login
+
+### Complaints
+- `POST /api/complaints` - Submit a new complaint (triggers AI classification)
+- `GET /api/complaints` - List complaints (filtered by role/department)
+- `GET /api/complaints/:id` - Fetch complaint details
+- `PUT /api/complaints/:id/status` - Update status and resolution notes
+
+### Public Tracking
+- `GET /api/track/track/:trackingId` - Public lookup by unique Tracking ID
+
+### Departments & Analytics
+- `GET /api/departments` - List all active departments
+- `GET /api/public-metrics` - Public dashboard metrics and resolution statistics
+
+### AI Microservice
+- `GET http://localhost:8000/health` - AI service health check
+- `POST http://localhost:8000/predict` - Text classification & urgency estimation
+
+---
+
+## 🔧 Troubleshooting
+
+### 1. Python Virtual Environment Execution Policy (PowerShell)
+If PowerShell blocks virtual environment activation:
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+.\venv\Scripts\Activate.ps1
+```
+
+### 2. MongoDB Connection Issues
+- Confirm your IP address is whitelisted in MongoDB Atlas under **Network Access** (`0.0.0.0/0` for development).
+- Ensure `MONGODB_URI` in `.env` contains valid database credentials and the correct database name (`onlinecomplaintsystem`).
+
+### 3. AI Service Dependencies on Windows
+If `faiss-cpu` or `torch` fails during installation:
+- Ensure you are using Python 3.10 or 3.11 (64-bit).
+- Upgrade pip before installation: `python -m pip install --upgrade pip`.
+
+### 4. CORS Issues
+- Verify that `FRONTEND_URL` in `.env` matches your Vite development server URL (`http://localhost:5173`).
+- Verify that `VITE_API_URL` in `frontend/.env` points to `http://localhost:5000/api`.

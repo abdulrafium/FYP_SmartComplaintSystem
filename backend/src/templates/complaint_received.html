@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted Successfully</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: #333333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .email-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            padding: 30px 25px;
+            text-align: center;
+            color: white;
+        }
+        .logo-container {
+            margin-bottom: 15px;
+        }
+        .logo-container svg {
+            width: 50px;
+            height: 50px;
+            fill: white;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .success-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 13px;
+            margin: 20px 0 10px;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+        .content {
+            padding: 30px 25px;
+        }
+        .tracking-box {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            border-radius: 10px;
+            padding: 25px 20px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+        .tracking-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+        .tracking-id-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .tracking-id {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1.5px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            padding: 0 10px;
+        }
+        .copy-button {
+            background: white;
+            color: #7c3aed;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+        .copy-button:hover {
+            background: #f3f4f6;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .copy-icon {
+            width: 14px;
+            height: 14px;
+        }
+        .info-section {
+            margin: 20px 0;
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .info-section h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #7c3aed;
+        }
+        .info-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 13px;
+            min-width: 140px;
+        }
+        .info-value {
+            color: #111827;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .description-text {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            color: #374151;
+            font-size: 13px;
+            line-height: 1.6;
+            border: 1px solid #e5e7eb;
+            margin-top: 8px;
+        }
+        .ai-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .ai-box h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .ai-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .ai-item-label {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .ai-item-value {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .urgency-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        .urgency-low { background: #d1fae5; color: #065f46; }
+        .urgency-medium { background: #fef3c7; color: #92400e; }
+        .urgency-high { background: #fee2e2; color: #991b1b; }
+        .urgency-critical { background: #fecaca; color: #7f1d1d; }
+        .thank-you {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        .thank-you h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .thank-you p {
+            font-size: 13px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        .footer {
+            background: #1f2937;
+            color: #9ca3af;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .footer strong {
+            color: #e5e7eb;
+            display: block;
+            margin-bottom: 5px;
+        }
+        @media (max-width: 600px) {
+            .ai-grid {
+                grid-template-columns: 1fr;
+            }
+            .tracking-id-container {
+                flex-direction: column;
+            }
+            .tracking-id {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.7 2.805a.75.75 0 01.6 0A60.65 60.65 0 0122.83 8.72a.75.75 0 01-.231 1.337 49.949 49.949 0 00-9.902 3.912l-.003.002-.34.18a.75.75 0 01-.707 0A50.009 50.009 0 007.5 12.174v-.224c0-.131.067-.248.172-.311a54.614 54.614 0 014.653-2.52.75.75 0 00-.65-1.352 56.129 56.129 0 00-4.78 2.589 1.858 1.858 0 00-.859 1.228 49.803 49.803 0 00-4.634-1.527.75.75 0 01-.231-1.337A60.653 60.653 0 0111.7 2.805z"/>
+                    <path d="M13.06 15.473a48.45 48.45 0 017.666-3.282c.134 1.414.22 2.843.255 4.285a.75.75 0 01-.46.71 47.878 47.878 0 00-8.105 4.342.75.75 0 01-.832 0 47.877 47.877 0 00-8.104-4.342.75.75 0 01-.461-.71c.035-1.442.121-2.87.255-4.286A48.4 48.4 0 016 13.18v1.27a1.5 1.5 0 00-.14 2.508c-.09.38-.222.753-.397 1.11.452.213.901.434 1.346.661a6.729 6.729 0 00.551-1.608 1.5 1.5 0 00.14-2.67v-.645a48.549 48.549 0 013.44 1.668 2.25 2.25 0 002.12 0z"/>
+                    <path d="M4.462 19.462c.42-.419.753-.89 1-1.394.453.213.902.434 1.347.661a6.743 6.743 0 01-1.286 1.794.75.75 0 11-1.06-1.06z"/>
+                </svg>
+            </div>
+            <h1>Smart Complaint System</h1>
+            <p>Sukkur IBA University</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <center>
+                <span class="success-badge">✓ SUBMITTED SUCCESSFULLY</span>
+            </center>
+
+            <!-- Tracking Section -->
+            <div style="background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); border-radius: 10px; padding: 25px 20px; text-align: center; margin: 20px 0; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);">
+                <div style="color: rgba(255, 255, 255, 0.9); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">Your Tracking ID</div>
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td align="center">
+                            <div style="font-size: 20px; font-weight: 700; color: white; letter-spacing: 1.5px; font-family: 'Courier New', monospace; word-break: break-all; padding: 12px 15px; margin: 12px 0; background: rgba(255, 255, 255, 0.15); border-radius: 8px; cursor: text; -webkit-user-select: all; -moz-user-select: all; -ms-user-select: all; user-select: all;">{{trackingId}}</div>
+                        </td>
+                    </tr>
+                </table>
+                <p style="font-size: 11px; color: rgba(255, 255, 255, 0.8); margin: 8px 0 0 0;">👆 Tap or click the ID above to select and copy it</p>
+            </div>
+
+            <!-- Complaint Details -->
+            <div class="info-section">
+                <h3>📋 Complaint Details</h3>
+                <div class="info-row">
+                    <span class="info-label">Complaint No:</span>
+                    <span class="info-value">{{complaintNo}}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Submission Date:</span>
+                    <span class="info-value">{{submissionDate}}</span>
+                </div>
+                <div class="description-text">{{description}}</div>
+            </div>
+
+            <!-- Your Information -->
+            <div class="info-section">
+                <h3>👤 Your Information</h3>
+                <div class="info-row">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value">{{fullName}}</span>
+                </div>
+                {{studentInfo}}
+                {{staffInfo}}
+            </div>
+
+            <!-- Thank You -->
+            <div class="thank-you">
+                <h3>🙏 Thank You!</h3>
+                <p>We appreciate your trust in our Intelligent AI-Enabled Complaint System. Your complaint will be processed with priority and you'll receive status updates via email.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <strong style="font-size: 14px;">Smart Complaint System</strong><br>
+            <span style="font-size: 13px; color: #d1d5db;">Sukkur IBA University</span><br>
+            <span style="font-size: 12px; color: #9ca3af; margin-top: 8px; display: inline-block;">Airport Road, Sukkur, Sindh, Pakistan</span>
+        </div>
+    </div>
+</body>
+</html>
